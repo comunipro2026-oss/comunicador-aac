@@ -359,6 +359,7 @@
     display: flex; align-items: center; justify-content: center;
     z-index: 1000; padding: 16px;
   }
+  #modalBuy { z-index: 100001; }
   .modal-box {
     background: var(--surface);
     border-radius: 20px; padding: 20px; width: 100%; max-width: min(440px, calc(100vw - 24px));
@@ -721,30 +722,25 @@ body { font-size: max(16px, 1rem); }
     <!-- Banner primera vez -->
     <div id="bannerNuevo" style="text-align:center;margin-bottom:14px;">
       <div style="font-size:13px;font-weight:900;color:#fff;letter-spacing:1px;">💳 ¿NO TENÉS CLAVE AÚN?</div>
-      <div style="font-size:11px;color:rgba(255,255,255,0.55);margin-top:4px;">Suscribite por <strong style="color:#fff;"><span id="precio-banner">$490</span> UYU/mes</strong> y accedé a COMUNIPRO</div>
+      <div style="font-size:11px;color:rgba(255,255,255,0.55);margin-top:4px;">Suscribite por <strong style="color:#fff;"><span id="precio-banner">—</span> UYU/mes</strong> y accedé a COMUNIPRO</div>
     </div>
     <!-- Banner suscripción vencida -->
     <div id="bannerVencido" class="hidden" style="text-align:center;margin-bottom:14px;background:rgba(214,40,57,0.12);border:1.5px solid rgba(214,40,57,0.4);border-radius:14px;padding:12px 16px;">
       <div style="font-size:22px;margin-bottom:4px;">🔒</div>
       <div style="font-size:13px;font-weight:900;color:#F9A8B4;letter-spacing:1px;">SUSCRIPCIÓN VENCIDA</div>
       <div style="font-size:11px;color:rgba(255,255,255,0.6);margin-top:6px;line-height:1.6;">Tu mes de acceso terminó.<br>Renovate para seguir usando COMUNIPRO.</div>
-      <div style="margin-top:8px;background:rgba(255,255,255,0.06);border-radius:8px;padding:6px 10px;font-size:11px;color:rgba(255,255,255,0.5);font-weight:700;">🔄 <span id="precio-vencido">$500</span> UYU/mes · Renovación manual</div>
+      <div style="margin-top:8px;background:rgba(255,255,255,0.06);border-radius:8px;padding:6px 10px;font-size:11px;color:rgba(255,255,255,0.5);font-weight:700;">🔄 <span id="precio-vencido">—</span> UYU/mes · Renovación manual</div>
       <button onclick="_limpiarPremium();location.reload();" style="margin-top:12px;background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);color:white;padding:10px 20px;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;width:100%;">🔄 Tengo código nuevo — Ingresar</button>
     </div>
 
-    <!-- OPCIÓN 1: TRANSFERENCIA MP -->
-    <div style="background:rgba(0,158,100,0.1);border:1.5px solid rgba(0,158,100,0.3);border-radius:14px;padding:14px 16px;margin-bottom:10px;">
-      <div style="font-size:10px;font-weight:900;color:#00BE64;letter-spacing:1.5px;margin-bottom:8px;">TRANSFERENCIA BANCARIA</div>
-      <div style="font-size:12px;color:rgba(255,255,255,0.75);line-height:1.8;font-weight:700;">
-        👤 <span style="color:#fff;">Hadrion</span>
-      </div>
-    </div>
+    <a data-cp-payment class="hidden" target="_blank" rel="noopener noreferrer" style="display:block;text-align:center;background:#009ee3;color:white;padding:14px;border-radius:12px;text-decoration:none;font-weight:900;margin-bottom:10px;">PAGAR CON MERCADO PAGO</a>
+    <p data-cp-payment-status role="status" style="font-size:12px;color:#fff;text-align:center;margin-bottom:10px;">Consultando las opciones de pago…</p>
 
     <!-- WHATSAPP -->
     <button onclick="contactarWhatsApp()" style="background:#25D366;border:none;border-radius:12px;padding:13px;color:#fff;font-size:13px;font-weight:900;font-family:'Nunito',sans-serif;cursor:pointer;width:100%;display:flex;align-items:center;justify-content:center;gap:8px;">
       <span style="font-size:18px;">📱</span> Escribime por WhatsApp
     </button>
-    <div style="font-size:10px;color:rgba(255,255,255,0.3);margin-top:8px;text-align:center;">Confirmá tu pago y recibí tu clave al instante</div>
+    <div style="font-size:10px;color:rgba(255,255,255,0.6);margin-top:8px;text-align:center;">Después de pagar, enviá el comprobante para recibir tu clave.</div>
 
   </div>
 
@@ -1046,7 +1042,7 @@ body { font-size: max(16px, 1rem); }
       <!-- Precio mensual -->
       <div style="text-align:center;background:linear-gradient(135deg,#1E3A5F,#2d5a8e);border-radius:14px;padding:12px 14px;margin-bottom:14px;">
         <div style="color:rgba(255,255,255,0.6);font-size:10px;font-weight:800;letter-spacing:2px;margin-bottom:4px;">SUSCRIPCIÓN MENSUAL</div>
-        <div style="color:#fff;font-size:28px;font-weight:900;letter-spacing:1px;"><span id="precio-modal">$490</span> <span style="font-size:14px;font-weight:700;color:rgba(255,255,255,0.7);">UYU / mes</span></div>
+        <div style="color:#fff;font-size:28px;font-weight:900;letter-spacing:1px;"><span id="precio-modal">—</span> <span style="font-size:14px;font-weight:700;color:rgba(255,255,255,0.7);">UYU / mes</span></div>
         <div style="color:rgba(255,255,255,0.55);font-size:10px;font-weight:700;margin-top:4px;">🔄 Renovación mensual · Se puede cancelar cuando quieras</div>
       </div>
       <!-- Features -->
@@ -1071,6 +1067,8 @@ body { font-size: max(16px, 1rem); }
       </div>
       <!-- Buttons -->
       <div style="display:flex;flex-direction:column;gap:10px;">
+        <a data-cp-payment class="hidden" target="_blank" rel="noopener noreferrer" style="display:block;text-align:center;background:#009ee3;color:white;padding:16px;border-radius:14px;text-decoration:none;font-weight:900;">PAGAR CON MERCADO PAGO</a>
+        <p data-cp-payment-status role="status" style="font-size:12px;color:#1E3A5F;text-align:center;">Consultando las opciones de pago…</p>
         <button class="btn" onclick="abrirWACompra()" style="width:100%;padding:16px;font-size:14px;background:linear-gradient(135deg,#25D366,#128C7E);letter-spacing:1px;border-radius:14px;">
             💬 SUSCRIBIRME POR WHATSAPP
           </button>
@@ -1078,7 +1076,7 @@ body { font-size: max(16px, 1rem); }
           <button class="btn btn-blue" style="width:100%;padding:14px;font-size:13px;border-radius:14px;">📧 CONSULTAR POR EMAIL</button>
         </a>
       </div>
-      <p style="color:#4A5568;font-size:10px;font-weight:700;text-align:center;margin-top:12px;">💳 Pagá por transferencia · Recibís tu clave al instante</p>
+      <p style="color:#4A5568;font-size:10px;font-weight:700;text-align:center;margin-top:12px;">Después de pagar, enviá el comprobante por WhatsApp para recibir tu clave.</p>
     </div>
   </div>
 
@@ -1326,6 +1324,7 @@ body { font-size: max(16px, 1rem); }
 </div>
 <!-- FIN #app -->
 
+<script src="felt-pictograms.js"></script>
 <script>
 // Limpiar sesiones SOLO si vencieron localmente
 (function() {
@@ -1750,37 +1749,68 @@ async function _verificarClaveSupabase(clave) {
 }
 
 /* ---- Precio dinámico desde Supabase ---- */
+let cpMonthlyPrice = null;
+function cpPaymentUrl(value) {
+  try {
+    const url = new URL(String(value || '').trim());
+    const host = url.hostname.toLowerCase();
+    const allowed = ['mpago.la', 'mercadopago.com', 'mercadopago.com.uy'];
+    if (url.protocol !== 'https:' || url.username || url.password ||
+        !allowed.some(domain => host === domain || host.endsWith('.' + domain))) return null;
+    return url.href;
+  } catch (_) { return null; }
+}
+function cpPaymentStatus(message, link) {
+  document.querySelectorAll('[data-cp-payment]').forEach(el => {
+    el.classList.toggle('hidden', !link);
+    if (link) el.href = link;
+    else el.removeAttribute('href');
+  });
+  document.querySelectorAll('[data-cp-payment-status]').forEach(el => { el.textContent = message; });
+}
 async function cargarPrecioCP() {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 10000);
   try {
     const res = await fetch(
-      _SB_URL + "/rest/v1/config?select=precio_pro_individual&limit=1",
-      { headers: { "apikey": _SB_KEY, "Authorization": "Bearer " + _SB_KEY } }
+      _SB_URL + "/rest/v1/config?select=precio_pro_individual,mp_link_mensual&limit=1",
+      { headers: { "apikey": _SB_KEY, "Authorization": "Bearer " + _SB_KEY }, signal:controller.signal }
     );
+    if (!res.ok) throw new Error('No se pudo consultar el pago');
     const data = await res.json();
-    if (data && data.length && data[0].precio_pro_individual) {
-      const precio = "$" + parseInt(data[0].precio_pro_individual).toLocaleString("es-UY");
+    const config = Array.isArray(data) ? data[0] : null;
+    if (!config) throw new Error('No hay opciones de pago disponibles');
+    const amount = Number(config.precio_pro_individual);
+    cpMonthlyPrice = Number.isFinite(amount) && amount > 0 ? amount : null;
+    if (cpMonthlyPrice) {
+      const precio = "$" + cpMonthlyPrice.toLocaleString("es-UY");
       ["precio-banner","precio-vencido","precio-modal"].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.textContent = precio;
       });
     }
-  } catch(e) {} // Si no hay red, queda el valor por defecto $490
+    const link = cpPaymentUrl(config.mp_link_mensual);
+    cpPaymentStatus(link ? 'Abrí Mercado Pago para ver el importe y pagar. Luego enviá el comprobante.' : 'Consultá por WhatsApp el precio y la forma de pago.', link);
+  } catch(e) {
+    cpMonthlyPrice = null;
+    ['precio-banner','precio-vencido','precio-modal'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = '—';
+    });
+    cpPaymentStatus('No pudimos consultar el pago. Consultá el precio y las opciones por WhatsApp.', null);
+  } finally { clearTimeout(timeout); }
 }
 cargarPrecioCP();
 
 /* ---- WhatsApp ---- */
 function contactarWhatsApp() {
-  const precioEl = document.getElementById('precio-modal');
-  const precioActual = precioEl ? precioEl.textContent.trim() : '$490';
-  const msg = encodeURIComponent("Hola Adriana! Quiero suscribirme a ComuniPro. Individual " + precioActual + " UYU/mes. Ya realicé el pago. ¿Me podés enviar la clave de acceso?");
+  const precio = cpMonthlyPrice ? ' Individual $' + cpMonthlyPrice.toLocaleString('es-UY') + ' UYU/mes.' : '';
+  const msg = encodeURIComponent('Hola Adriana! Quiero suscribirme a ComuniPro.' + precio + ' ¿Me indicás cómo pagar y obtener mi clave de acceso?');
   window.open("https://wa.me/" + WA_NUMBER + "?text=" + msg, "_blank");
 }
 
 function abrirWACompra() {
-  const precioEl = document.getElementById('precio-modal');
-  const precioActual = precioEl ? precioEl.textContent.trim() : '$490';
-  const msg = encodeURIComponent("Hola Adriana! Me interesa suscribirme a COMUNIPRO (" + precioActual + " UYU/mes) 🧩");
-  window.open("https://wa.me/" + WA_NUMBER + "?text=" + msg, "_blank");
+  contactarWhatsApp();
 }
 
 // ============================================================
@@ -2076,6 +2106,13 @@ let pictograms = {
   ],
 };
 
+// Incorporar la colección original sin modificar IDs, voces ni fotos personales existentes.
+const feltCategoryCP = { basicas:'comunicacion', saludos:'comunicacion', comidas:'comida', sentimientos:'emociones', rutinas:'rutinas', jerga_uruguaya:'comunicacion', personas:'personas', acciones:'acciones', preguntas:'comunicacion', necesidades:'necesidades' };
+HadrionPictograms.catalog.forEach(item => {
+  const existing = Object.values(pictograms).flat().some(p => HadrionPictograms.normalize(p.text) === HadrionPictograms.normalize(item.label));
+  if (!existing) pictograms[feltCategoryCP[item.category] || 'comunicacion'].push({id:'felt_'+item.id, text:item.label, emoji:'', imgSrc:HadrionPictograms.imageFor(item.label)});
+});
+
 const COGNITIVE_EXERCISES = {
   facil:[
     {id:"ef1",question:"🖐️ SEÑALÁ EL PICTOGRAMA CORRECTO",options:["💧 AGUA","🍎 MANZANA","🐶 PERRO"],correct:0},
@@ -2337,7 +2374,7 @@ function renderPhrase() {
   }
   c.innerHTML = phrase.map((item,i)=>`
     <div class="phrase-chip" onclick="speakText('${item.text.replace(/'/g,"\\'")}')">
-      <span>${item.emoji}</span><span>${item.text}</span>
+      ${HadrionPictograms.visual(item, 30)}<span>${item.text}</span>
       <span onclick="event.stopPropagation();phrase.splice(${i},1);renderPhrase();"
         style="margin-left:4px;opacity:0.7;font-size:11px;cursor:pointer;" title="Quitar">✕</span>
     </div>`).join('');
@@ -2374,7 +2411,7 @@ function renderSavedPhrases() {
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
           ${sp.items.map(it=>`
             <div style="display:flex;flex-direction:column;align-items:center;background:#EDE9FE;border:2px solid #c4b5fd;border-radius:10px;padding:6px 8px;min-width:52px;max-width:70px;">
-              <span style="font-size:26px;line-height:1.2;">${it.emoji}</span>
+              ${HadrionPictograms.visual(it, 40)}
               <span style="font-size:9px;font-weight:900;color:#5B21B6;text-align:center;margin-top:2px;line-height:1.2;">${it.text}</span>
             </div>`).join('')}
         </div>
@@ -2414,10 +2451,8 @@ function _getPicto(key) { return _pictoRegistry.get(key) || null; }
 function pictoCardHTML(picto, catColor, catId, showEdit=false) {
   const fav = isFavorite(picto.id);
   // BUG1 FIX: register item in JS map; pass only a numeric key via onclick
-  const itemKey = _regPicto({id:picto.id, text:picto.text, emoji:picto.emoji, imgSrc:picto.imgSrc||null, catId, _healthSub:picto._healthSub||null});
-  const pictoVisual = picto.imgSrc
-    ? `<img src="${picto.imgSrc}" class="picto-emoji" style="width:40px;height:40px;object-fit:cover;border-radius:6px;" alt="${picto.text}">`
-    : `<div class="picto-emoji">${picto.emoji}</div>`;
+  const itemKey = _regPicto({id:picto.id, text:picto.text, emoji:picto.emoji, imgSrc:HadrionPictograms.imageOf(picto)||null, catId, _healthSub:picto._healthSub||null});
+  const pictoVisual = HadrionPictograms.visual(picto, 64, 'picto-emoji');
   return `
     <div class="picto-card" style="border-color:${catColor}55;"
       onmouseenter="this.style.transform='scale(1.05)';this.style.boxShadow='0 8px 25px ${catColor}55'"
@@ -3004,7 +3039,7 @@ function renderModalSavedPhrases() {
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
           ${sp.items.map(it=>`
             <div style="display:flex;flex-direction:column;align-items:center;background:#EDE9FE;border:2px solid #c4b5fd;border-radius:10px;padding:6px 8px;min-width:52px;max-width:70px;">
-              <span style="font-size:26px;line-height:1.2;">${it.emoji}</span>
+              ${HadrionPictograms.visual(it, 40)}
               <span style="font-size:9px;font-weight:900;color:#5B21B6;text-align:center;margin-top:2px;line-height:1.2;">${it.text}</span>
             </div>`).join('')}
         </div>
@@ -3535,6 +3570,7 @@ async function cargarPictogramasSupabase() {
         id: 'sb_' + p.id.slice(0,8),
         text: p.etiqueta,
         emoji: p.emoji,
+        imgSrc: p.foto || null,
         frase: p.frase || p.etiqueta
       });
     });
@@ -3544,9 +3580,10 @@ async function cargarPictogramasSupabase() {
       if (pictograms[cat]) {
         // Add Supabase ones that don't exist locally
         fromSupa[cat].forEach(function(sp) {
-          if (!pictograms[cat].find(function(lp) { return lp.text === sp.text; })) {
-            pictograms[cat].push(sp);
-          }
+          const local = pictograms[cat].find(lp => HadrionPictograms.normalize(lp.text) === HadrionPictograms.normalize(sp.text));
+          if (local) {
+            if (!local.imgSrc && sp.imgSrc) local.imgSrc = sp.imgSrc;
+          } else { pictograms[cat].push(sp); }
         });
       } else {
         pictograms[cat] = fromSupa[cat];
@@ -3800,7 +3837,7 @@ function showMsgHistory() {
   _msgHistory.forEach(function(h) {
     const row = document.createElement('div');
     row.style.cssText = 'padding:10px;border-bottom:1px solid #1f2937;display:flex;align-items:center;gap:10px;cursor:pointer;border-radius:8px;';
-    row.innerHTML = '<span style="font-size:1.3rem;">' + h.emoji + '</span><span style="font-size:0.88rem;color:#f1f5f9;flex:1;">' + h.text + '</span>';
+    row.innerHTML = HadrionPictograms.visual(h, 30) + '<span style="font-size:0.88rem;color:#f1f5f9;flex:1;">' + h.text + '</span>';
     row.onclick = function() {
       if (typeof window.speechSynthesis !== 'undefined') {
         window.speechSynthesis.cancel();
@@ -3863,18 +3900,8 @@ function toggleCPEmergency() {
 
 
 <script>
-/* ── Registro inline del Service Worker (offline) ── */
+/* El Service Worker externo se registra una sola vez. */
 (function() {
-  if (!('serviceWorker' in navigator)) return;
-  const swCode = "\n/* ═══ SERVICE WORKER INLINE — ComuniCAP v11 ═══ */\nconst CACHE_NAME = 'comunipro-v2026-20260603';\nself.addEventListener('install', e => {\n  e.waitUntil(caches.open(CACHE_NAME).then(c => {\n    return c.addAll(['./','./index.html']).catch(()=>{});\n  }).then(()=>self.skipWaiting()));\n});\nself.addEventListener('activate', e => {\n  e.waitUntil(caches.keys().then(keys=>Promise.all(\n    keys.filter(k=>k!==CACHE_NAME).map(k=>caches.delete(k))\n  )).then(()=>self.clients.claim()));\n});\nself.addEventListener('fetch', e => {\n  const url = new URL(e.request.url);\n  if(url.hostname.includes('supabase.co')||url.hostname.includes('fonts.g')){\n    e.respondWith(fetch(e.request.clone()).then(res=>{\n      if(res.ok){const cl=res.clone();caches.open(CACHE_NAME).then(c=>c.put(e.request,cl));}\n      return res;\n    }).catch(()=>caches.match(e.request).then(r=>r||new Response('',{status:503}))));\n    return;\n  }\n  e.respondWith(caches.match(e.request).then(cached=>{\n    if(cached)return cached;\n    return fetch(e.request).then(res=>{\n      if(res.ok&&e.request.method==='GET')caches.open(CACHE_NAME).then(c=>c.put(e.request,res.clone()));\n      return res;\n    }).catch(()=>caches.match('./index.html').then(r=>r||new Response('<h2>Sin conexión</h2>',{headers:{'Content-Type':'text/html'}})));\n  }));\n});\n";
-  const blob = new Blob([swCode], {type: 'application/javascript'});
-  const swUrl = URL.createObjectURL(blob);
-  navigator.serviceWorker.register(swUrl, {scope: './'}).then(function(reg) {
-    console.log('[SW] ComuniPro offline listo', reg.scope);
-  }).catch(function(err) {
-    // Fallback: intentar sw.js externo
-    navigator.serviceWorker.register('sw.js').catch(function(){});
-  });
   // Notificar cuando vuelve online
   window.addEventListener('online', function() {
     const t = document.getElementById('toast') || document.createElement('div');
@@ -4140,12 +4167,12 @@ function _bsRender(appName) {
         html += '<div style="display:flex;flex-direction:column;gap:5px;">';
         q.opts.forEach(opt => {
           const sel = ans === opt;
-          html += '<button onclick="_bsAns('' + q.id + '','' + opt + '','' + appName + '')" style="padding:9px 12px;border-radius:9px;text-align:left;border:2px solid ' + (sel?'#3a86ff':'rgba(255,255,255,.15)') + ';background:' + (sel?'rgba(58,134,255,.15)':'transparent') + ';color:' + (sel?'#93c5fd':'rgba(255,255,255,.75)') + ';font-family:inherit;font-weight:700;font-size:12px;cursor:pointer;">' + opt + '</button>';
+          html += '<button onclick="_bsAns(\'' + q.id + '\',\'' + opt + '\',\'' + appName + '\')" style="padding:9px 12px;border-radius:9px;text-align:left;border:2px solid ' + (sel?'#3a86ff':'rgba(255,255,255,.15)') + ';background:' + (sel?'rgba(58,134,255,.15)':'transparent') + ';color:' + (sel?'#93c5fd':'rgba(255,255,255,.75)') + ';font-family:inherit;font-weight:700;font-size:12px;cursor:pointer;">' + opt + '</button>';
         });
         html += '</div>';
       }
       if (q.type === 'text') {
-        html += '<textarea oninput="_bsAns('' + q.id + '',this.value,'' + appName + '')" placeholder="Tu respuesta..." style="width:100%;min-height:70px;background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.15);border-radius:9px;padding:9px;color:white;font-family:inherit;font-size:12px;resize:vertical;outline:none;box-sizing:border-box;">' + (ans||'') + '</textarea>';
+        html += '<textarea oninput="_bsAns(\'' + q.id + '\',this.value,\'' + appName + '\')" placeholder="Tu respuesta..." style="width:100%;min-height:70px;background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.15);border-radius:9px;padding:9px;color:white;font-family:inherit;font-size:12px;resize:vertical;outline:none;box-sizing:border-box;">' + (ans||'') + '</textarea>';
       }
       html += '</div>';
     });
